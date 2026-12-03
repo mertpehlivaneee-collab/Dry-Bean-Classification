@@ -36,5 +36,9 @@ results/*
 results/models/*
 !results/models/selected_pipeline.joblib
 
-# Local comparison artifacts are reproducible from the fixed training data.
-results/final_comparison/
+# Required fixed-comparison outputs. Fitted A-E model artifacts are excluded.
+!results/final_comparison/
+!results/final_comparison/*.csv
+!results/final_comparison/*.json
+!results/final_comparison/*.png
+results/final_comparison/models/

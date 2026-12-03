@@ -2,12 +2,25 @@
 
 This project contains a reproducible raw-data audit, complete-row
 deduplication, a fixed group-aware train/test split, and training-only
-exploratory analysis. The test partition remains reserved for final evaluation.
+exploratory analysis. The final held-out test evaluation is complete.
 
 Verified environment:
 
 - Python 3.14.9
 - Windows project executable: `.\.venv\Scripts\python.exe`
+
+## Dataset
+
+- Source: <https://archive.ics.uci.edu/dataset/602/dry%2Bbean%2Bdataset>
+- Dataset DOI: <https://doi.org/10.24432/C50S4B>
+- License: CC BY 4.0
+
+Source work:
+
+Koklu, M. and Ozkan, I.A. (2020). Multiclass classification of dry beans using
+computer vision and machine learning techniques. *Computers and Electronics in
+Agriculture*, 174, 105507.
+<https://doi.org/10.1016/j.compag.2020.105507>
 
 ## Setup
 
@@ -139,12 +152,12 @@ The preliminary presentation additionally mentions Decision Tree. The current
 modeling scope explicitly limits the comparison to the three requested
 classifiers plus Dummy, so Decision Tree and KNN are not trained.
 
-The 2,709-row test partition is reserved. This stage does not create test
-predictions, test scores, confusion matrices, or other final-evaluation results.
+The 2,709-row test partition was reserved during this training stage. The
+subsequent final test evaluation is complete and reported below.
 
 ## Final held-out test evaluation
 
-Run the frozen selected pipeline on the reserved test rows:
+Run the frozen selected pipeline again on the held-out test rows:
 
 ```powershell
 & .\.venv\Scripts\python.exe .\scripts\evaluate_test.py
@@ -175,7 +188,7 @@ test partition.
 
 ## Fixed-configuration final comparison
 
-Run the descriptive comparison of six pre-specified configurations:
+Validate and load the committed comparison of six pre-specified configurations:
 
 ```powershell
 & .\.venv\Scripts\python.exe .\scripts\compare_test_models.py
@@ -194,11 +207,18 @@ The comparison includes:
 - scaled RBF-SVM baseline and the frozen tuned selected RBF-SVM;
 - unscaled Random Forest baseline.
 
-The script fits a missing baseline or tuned configuration only on the 10,834
-training rows. Compatible fitted artifacts are cached under
-`results/final_comparison/models/` and reused. The selected SVM is loaded from
+By default, the script validates the committed comparison outputs without
+fitting models. To regenerate the descriptive comparison, fit any missing
+baseline or tuned configuration only on the 10,834 training rows with:
+
+```powershell
+& .\.venv\Scripts\python.exe .\scripts\compare_test_models.py --fit-missing
+```
+
+The selected SVM is loaded from
 `results/models/selected_pipeline.joblib`, and its existing test predictions are
-reused without fitting.
+reused without fitting. Large A-E model artifacts are deliberately not stored
+in the repository.
 
 No GridSearchCV or other tuning is run. Confusion matrices, class metrics,
 predictions, timing fields, CV/test comparisons, and tuning deltas are written

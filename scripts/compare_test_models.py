@@ -3,6 +3,7 @@
 
 from __future__ import annotations
 
+import argparse
 from datetime import datetime
 import hashlib
 import json
@@ -917,6 +918,169 @@ def run_comparison() -> dict[str, object]:
     }
 
 
+def load_existing_comparison() -> dict[str, object]:
+    """Load and validate committed comparison outputs without fitting models."""
+    required_paths = [
+        MODEL_CONFIGURATIONS,
+        COMPARISON_METADATA,
+        RESULTS_DIR / "model_test_metrics.csv",
+        RESULTS_DIR / "cv_test_comparison.csv",
+        RESULTS_DIR / "class_metrics.csv",
+        RESULTS_DIR / "test_predictions.csv",
+        RESULTS_DIR / "tuning_comparison.csv",
+        RESULTS_DIR / "test_macro_f1_comparison.png",
+        RESULTS_DIR / "class_f1_heatmap.png",
+    ]
+    for configuration_id in CONFIGURATION_IDS:
+        required_paths.extend(
+            [
+                RESULTS_DIR / f"{configuration_id}_confusion_matrix.csv",
+                RESULTS_DIR
+                / f"{configuration_id}_confusion_matrix_normalized.csv",
+                RESULTS_DIR / f"{configuration_id}_confusion_matrix.png",
+                RESULTS_DIR
+                / f"{configuration_id}_confusion_matrix_normalized.png",
+            ]
+        )
+    for path in required_paths:
+        if not path.is_file():
+            raise ComparisonError(f"Required comparison output not found: {path}")
+
+    test_context = evaluate_test.validate_inputs()
+    metadata = read_json(COMPARISON_METADATA)
+    configurations = read_json(MODEL_CONFIGURATIONS)
+    expected_hashes = {
+        "processed_data_sha256": sha256_file(evaluate_test.PROCESSED_DATA),
+        "split_assignments_sha256": sha256_file(evaluate_test.ASSIGNMENTS),
+        "selected_model_sha256": EXPECTED_SELECTED_HASH,
+    }
+    for key, expected in expected_hashes.items():
+        if metadata.get(key) != expected:
+            raise ComparisonError(
+                f"Stored comparison {key} does not match current inputs."
+            )
+    if metadata.get("feature_columns") != test_context["feature_columns"]:
+        raise ComparisonError("Stored comparison feature order differs.")
+    if metadata.get("class_order") != test_context["class_order"]:
+        raise ComparisonError("Stored comparison class order differs.")
+    if list(metadata.get("configuration_ids", [])) != list(CONFIGURATION_IDS):
+        raise ComparisonError("Stored comparison configuration order differs.")
+    configuration_items = configurations.get("configurations", [])
+    if [
+        item.get("model_id") for item in configuration_items
+    ] != list(CONFIGURATION_IDS):
+        raise ComparisonError("Stored model configurations are incomplete.")
+
+    main_table = pd.read_csv(RESULTS_DIR / "cv_test_comparison.csv")
+    model_test_metrics = pd.read_csv(RESULTS_DIR / "model_test_metrics.csv")
+    class_metrics = pd.read_csv(RESULTS_DIR / "class_metrics.csv")
+    predictions = pd.read_csv(RESULTS_DIR / "test_predictions.csv")
+    tuning_comparison = pd.read_csv(RESULTS_DIR / "tuning_comparison.csv")
+    if list(main_table["model_id"]) != list(CONFIGURATION_IDS):
+        raise ComparisonError("Main comparison table has unexpected models.")
+
+    position_reference = None
+    for configuration_id in CONFIGURATION_IDS:
+        model_predictions = predictions.loc[
+            predictions["model_id"].eq(configuration_id)
+        ].reset_index(drop=True)
+        model_classes = class_metrics.loc[
+            class_metrics["model_id"].eq(configuration_id)
+        ]
+        matrix = pd.read_csv(
+            RESULTS_DIR / f"{configuration_id}_confusion_matrix.csv",
+            index_col=0,
+        )
+        normalized = pd.read_csv(
+            RESULTS_DIR / f"{configuration_id}_confusion_matrix_normalized.csv",
+            index_col=0,
+        )
+        if len(model_predictions) != evaluate_test.EXPECTED_TEST_ROWS:
+            raise ComparisonError(
+                f"{configuration_id} stored prediction count is incorrect."
+            )
+        if model_predictions["source_row_position"].nunique() != (
+            evaluate_test.EXPECTED_TEST_ROWS
+        ):
+            raise ComparisonError(
+                f"{configuration_id} stored row positions are not unique."
+            )
+        positions = model_predictions["source_row_position"].tolist()
+        if position_reference is None:
+            position_reference = positions
+        elif positions != position_reference:
+            raise ComparisonError(
+                f"{configuration_id} does not use the same test row order."
+            )
+        if int(matrix.to_numpy().sum()) != evaluate_test.EXPECTED_TEST_ROWS:
+            raise ComparisonError(
+                f"{configuration_id} confusion total is incorrect."
+            )
+        if int(matrix.to_numpy().trace()) != int(
+            model_predictions["correct"].sum()
+        ):
+            raise ComparisonError(
+                f"{configuration_id} confusion diagonal is incorrect."
+            )
+        if int(model_classes["support"].sum()) != evaluate_test.EXPECTED_TEST_ROWS:
+            raise ComparisonError(
+                f"{configuration_id} class support total is incorrect."
+            )
+        if not np.allclose(normalized.sum(axis=1), 1.0):
+            raise ComparisonError(
+                f"{configuration_id} normalized confusion rows are invalid."
+            )
+        if not set(model_predictions["predicted_class"]).issubset(
+            set(test_context["class_order"])
+        ):
+            raise ComparisonError(
+                f"{configuration_id} contains unknown predicted labels."
+            )
+
+    selected_rows = main_table.loc[
+        main_table["model_id"].eq(SELECTED_MODEL)
+    ].set_index("model_id")
+    if len(selected_rows) != 1:
+        raise ComparisonError("Selected SVM comparison row is missing.")
+    selected = selected_rows.iloc[0]
+    if not (
+        abs(selected["test_f1_macro"] - 0.9399407548106711) < 1e-12
+        and abs(selected["test_accuracy"] - 0.9269102990033222) < 1e-12
+        and int(selected["correct_predictions"]) == 2511
+        and int(selected["incorrect_predictions"]) == 198
+    ):
+        raise ComparisonError("Stored selected-SVM test metrics changed.")
+
+    selected_comparison_predictions = predictions.loc[
+        predictions["model_id"].eq(SELECTED_MODEL),
+        ["source_row_position", "true_class", "predicted_class", "correct"],
+    ].reset_index(drop=True)
+    existing_test_predictions = pd.read_csv(
+        PROJECT_ROOT / "results" / "test_predictions.csv"
+    )
+    try:
+        pd.testing.assert_frame_equal(
+            selected_comparison_predictions,
+            existing_test_predictions,
+            check_dtype=False,
+        )
+    except AssertionError as exc:
+        raise ComparisonError(
+            "Stored selected-SVM comparison predictions differ from test outputs."
+        ) from exc
+
+    return {
+        "main_table": main_table,
+        "model_test_metrics": model_test_metrics,
+        "class_metrics": class_metrics,
+        "predictions": predictions,
+        "tuning_comparison": tuning_comparison,
+        "metadata": metadata,
+        "configuration_metadata": configurations,
+        "source": "committed_results_validated_without_model_fitting",
+    }
+
+
 def print_results(results: dict[str, object]) -> None:
     """Print the fixed comparison table and tuning deltas."""
     print("DRY BEAN FIXED MODEL TEST COMPARISON")
@@ -939,10 +1103,27 @@ def print_results(results: dict[str, object]) -> None:
     )
 
 
+def parse_args() -> argparse.Namespace:
+    """Parse command-line arguments."""
+    parser = argparse.ArgumentParser(
+        description="Load or regenerate the fixed model test comparison."
+    )
+    parser.add_argument(
+        "--fit-missing",
+        action="store_true",
+        help=(
+            "Fit any missing A-E models on training data and regenerate results. "
+            "By default, committed comparison outputs are validated and reused."
+        ),
+    )
+    return parser.parse_args()
+
+
 def main() -> int:
     """Run comparison and return a process exit status."""
+    args = parse_args()
     try:
-        results = run_comparison()
+        results = run_comparison() if args.fit_missing else load_existing_comparison()
         print_results(results)
     except (ComparisonError, evaluate_test.TestEvaluationError, OSError, ValueError) as exc:
         print(f"Error: {exc}", file=sys.stderr)

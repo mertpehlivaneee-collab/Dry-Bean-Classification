@@ -1,0 +1,325 @@
+{
+  "configurations": [
+    {
+      "algorithm": "DummyClassifier",
+      "cache_context": {
+        "signature_version": 2,
+        "split_assignments_sha256": "ac337c257ff6b8ab8f79384eaca420769685a48e1ce3574144878439e275f0c1",
+        "versions": {
+          "joblib": "1.6.0",
+          "numpy": "2.5.5",
+          "pandas": "3.1.2",
+          "python": "3.14.9",
+          "scikit-learn": "1.9.1"
+        }
+      },
+      "configuration_signature": "9bb3d257a30bfcb59e9666ddb9f9e9075b294a6abe5babf0d18ed59144194759",
+      "cv_source": "stored_training_cv_summary",
+      "fit_status": "reused_existing_training_fit",
+      "fit_time_seconds": 0.049686400045175105,
+      "fit_time_source": "stored_prior_training_fit",
+      "label": "Dummy baseline",
+      "model_artifact_sha256": "f1a3efa47a1f53cb8adfb760b41c98be990bd0ae3d5b28e77282330a5278b064",
+      "model_fitted_this_run": false,
+      "model_id": "A_dummy_baseline",
+      "model_path": "C:\\CourseWork\\ML\\results\\final_comparison\\models\\A_dummy_baseline.joblib",
+      "pipeline": [
+        {
+          "estimator_type": "DummyClassifier",
+          "parameters": {
+            "constant": null,
+            "random_state": null,
+            "strategy": "most_frequent"
+          },
+          "step": "classifier"
+        }
+      ],
+      "stage": "baseline",
+      "standard_scaler": false
+    },
+    {
+      "algorithm": "LogisticRegression",
+      "cache_context": {
+        "signature_version": 2,
+        "split_assignments_sha256": "ac337c257ff6b8ab8f79384eaca420769685a48e1ce3574144878439e275f0c1",
+        "versions": {
+          "joblib": "1.6.0",
+          "numpy": "2.5.5",
+          "pandas": "3.1.2",
+          "python": "3.14.9",
+          "scikit-learn": "1.9.1"
+        }
+      },
+      "configuration_signature": "b82eebf475bdd5deebf0819bf89491ece12ac444bab959d547607222a4afe57b",
+      "cv_source": "stored_training_cv_summary",
+      "fit_status": "reused_existing_training_fit",
+      "fit_time_seconds": 2.5224430999951437,
+      "fit_time_source": "stored_prior_training_fit",
+      "label": "Logistic Regression baseline",
+      "model_artifact_sha256": "20a83c72f5aca80f7e9b9bbc9f81828c1fa9c4102e7605fb34b5344ae93f6d7a",
+      "model_fitted_this_run": false,
+      "model_id": "B_logreg_baseline_scaled",
+      "model_path": "C:\\CourseWork\\ML\\results\\final_comparison\\models\\B_logreg_baseline_scaled.joblib",
+      "pipeline": [
+        {
+          "estimator_type": "StandardScaler",
+          "parameters": {
+            "copy": true,
+            "with_mean": true,
+            "with_std": true
+          },
+          "step": "scaler"
+        },
+        {
+          "estimator_type": "LogisticRegression",
+          "parameters": {
+            "C": 1.0,
+            "class_weight": null,
+            "dual": false,
+            "fit_intercept": true,
+            "intercept_scaling": 1,
+            "l1_ratio": 0.0,
+            "max_iter": 5000,
+            "n_jobs": null,
+            "penalty": "deprecated",
+            "random_state": 42,
+            "solver": "lbfgs",
+            "tol": 0.0001,
+            "verbose": 0,
+            "warm_start": false
+          },
+          "step": "classifier"
+        }
+      ],
+      "stage": "baseline",
+      "standard_scaler": true
+    },
+    {
+      "algorithm": "SVC",
+      "cache_context": {
+        "signature_version": 2,
+        "split_assignments_sha256": "ac337c257ff6b8ab8f79384eaca420769685a48e1ce3574144878439e275f0c1",
+        "versions": {
+          "joblib": "1.6.0",
+          "numpy": "2.5.5",
+          "pandas": "3.1.2",
+          "python": "3.14.9",
+          "scikit-learn": "1.9.1"
+        }
+      },
+      "configuration_signature": "4635e31ff47cef2d2e6dd86464435fde15a84562ef6f2ae824b741100ab5a8cc",
+      "cv_source": "stored_training_cv_summary",
+      "fit_status": "reused_existing_training_fit",
+      "fit_time_seconds": 1.0792936999932863,
+      "fit_time_source": "stored_prior_training_fit",
+      "label": "RBF-SVM baseline",
+      "model_artifact_sha256": "c34bc4af60f059ff4cd2388331dce190137612fe0a0c382a926d2d1a710e7065",
+      "model_fitted_this_run": false,
+      "model_id": "C_rbf_svm_baseline_scaled",
+      "model_path": "C:\\CourseWork\\ML\\results\\final_comparison\\models\\C_rbf_svm_baseline_scaled.joblib",
+      "pipeline": [
+        {
+          "estimator_type": "StandardScaler",
+          "parameters": {
+            "copy": true,
+            "with_mean": true,
+            "with_std": true
+          },
+          "step": "scaler"
+        },
+        {
+          "estimator_type": "SVC",
+          "parameters": {
+            "C": 1.0,
+            "break_ties": false,
+            "cache_size": 200,
+            "class_weight": null,
+            "coef0": 0.0,
+            "decision_function_shape": "ovr",
+            "degree": 3,
+            "gamma": "scale",
+            "kernel": "rbf",
+            "max_iter": -1,
+            "probability": "deprecated",
+            "random_state": 42,
+            "shrinking": true,
+            "tol": 0.001,
+            "verbose": false
+          },
+          "step": "classifier"
+        }
+      ],
+      "stage": "baseline",
+      "standard_scaler": true
+    },
+    {
+      "algorithm": "RandomForestClassifier",
+      "cache_context": {
+        "signature_version": 2,
+        "split_assignments_sha256": "ac337c257ff6b8ab8f79384eaca420769685a48e1ce3574144878439e275f0c1",
+        "versions": {
+          "joblib": "1.6.0",
+          "numpy": "2.5.5",
+          "pandas": "3.1.2",
+          "python": "3.14.9",
+          "scikit-learn": "1.9.1"
+        }
+      },
+      "configuration_signature": "c1055431e3e3cdc769580147f937949106ec06ce3ffaf6d5bc71f4de3c9ca6c2",
+      "cv_source": "stored_training_cv_summary",
+      "fit_status": "reused_existing_training_fit",
+      "fit_time_seconds": 17.76131789997453,
+      "fit_time_source": "stored_prior_training_fit",
+      "label": "Random Forest baseline",
+      "model_artifact_sha256": "37ebd7e853464c31a0a3156f2d376b042e1d380ccd96f3a33a6138fa2bb5b6f0",
+      "model_fitted_this_run": false,
+      "model_id": "D_random_forest_baseline_unscaled",
+      "model_path": "C:\\CourseWork\\ML\\results\\final_comparison\\models\\D_random_forest_baseline_unscaled.joblib",
+      "pipeline": [
+        {
+          "estimator_type": "RandomForestClassifier",
+          "parameters": {
+            "bootstrap": true,
+            "ccp_alpha": 0.0,
+            "class_weight": null,
+            "criterion": "gini",
+            "max_depth": null,
+            "max_features": "sqrt",
+            "max_leaf_nodes": null,
+            "max_samples": null,
+            "min_impurity_decrease": 0.0,
+            "min_samples_leaf": 1,
+            "min_samples_split": 2,
+            "min_weight_fraction_leaf": 0.0,
+            "monotonic_cst": null,
+            "n_estimators": 300,
+            "n_jobs": 1,
+            "oob_score": false,
+            "random_state": 42,
+            "verbose": 0,
+            "warm_start": false
+          },
+          "step": "classifier"
+        }
+      ],
+      "stage": "baseline",
+      "standard_scaler": false
+    },
+    {
+      "algorithm": "LogisticRegression",
+      "cache_context": {
+        "signature_version": 2,
+        "split_assignments_sha256": "ac337c257ff6b8ab8f79384eaca420769685a48e1ce3574144878439e275f0c1",
+        "versions": {
+          "joblib": "1.6.0",
+          "numpy": "2.5.5",
+          "pandas": "3.1.2",
+          "python": "3.14.9",
+          "scikit-learn": "1.9.1"
+        }
+      },
+      "configuration_signature": "3ec51d8ca1cfaa604ee827c92f7d84bd4cd4500bb4bd8d978416799e11d2c42d",
+      "cv_source": "stored_training_cv_summary",
+      "fit_status": "reused_existing_training_fit",
+      "fit_time_seconds": 2.831603999948129,
+      "fit_time_source": "stored_prior_training_fit",
+      "label": "Logistic Regression tuned",
+      "model_artifact_sha256": "3dec73b18f009793294d69190beb1e3ee3e2e7a5e59ae212f3a8ee331129e34b",
+      "model_fitted_this_run": false,
+      "model_id": "E_logreg_tuned_scaled",
+      "model_path": "C:\\CourseWork\\ML\\results\\final_comparison\\models\\E_logreg_tuned_scaled.joblib",
+      "pipeline": [
+        {
+          "estimator_type": "StandardScaler",
+          "parameters": {
+            "copy": true,
+            "with_mean": true,
+            "with_std": true
+          },
+          "step": "scaler"
+        },
+        {
+          "estimator_type": "LogisticRegression",
+          "parameters": {
+            "C": 100,
+            "class_weight": null,
+            "dual": false,
+            "fit_intercept": true,
+            "intercept_scaling": 1,
+            "l1_ratio": 0.0,
+            "max_iter": 5000,
+            "n_jobs": null,
+            "penalty": "deprecated",
+            "random_state": 42,
+            "solver": "lbfgs",
+            "tol": 0.0001,
+            "verbose": 0,
+            "warm_start": false
+          },
+          "step": "classifier"
+        }
+      ],
+      "stage": "tuned",
+      "standard_scaler": true
+    },
+    {
+      "algorithm": "SVC",
+      "cache_context": {
+        "signature_version": 2,
+        "split_assignments_sha256": "ac337c257ff6b8ab8f79384eaca420769685a48e1ce3574144878439e275f0c1",
+        "versions": {
+          "joblib": "1.6.0",
+          "numpy": "2.5.5",
+          "pandas": "3.1.2",
+          "python": "3.14.9",
+          "scikit-learn": "1.9.1"
+        }
+      },
+      "configuration_signature": "af95024dfb3ca4ab4bd0018deba56cf88b055c58b57cd8e8e80c5f82ffb1b13a",
+      "cv_source": "stored_training_cv_summary",
+      "fit_status": "reused_frozen_selected_pipeline",
+      "fit_time_seconds": null,
+      "fit_time_source": "not_measured_for_reused_selected_pipeline",
+      "label": "RBF-SVM tuned selected",
+      "model_artifact_sha256": "9a1aec37ad3d569351f758dff451248405765de1f50197fa77b38274d5e6b4b6",
+      "model_fitted_this_run": false,
+      "model_id": "F_rbf_svm_tuned_selected",
+      "model_path": "C:\\CourseWork\\ML\\results\\models\\selected_pipeline.joblib",
+      "model_sha256": "9a1aec37ad3d569351f758dff451248405765de1f50197fa77b38274d5e6b4b6",
+      "pipeline": [
+        {
+          "estimator_type": "StandardScaler",
+          "parameters": {
+            "copy": true,
+            "with_mean": true,
+            "with_std": true
+          },
+          "step": "scaler"
+        },
+        {
+          "estimator_type": "SVC",
+          "parameters": {
+            "C": 10,
+            "break_ties": false,
+            "cache_size": 200,
+            "class_weight": null,
+            "coef0": 0.0,
+            "decision_function_shape": "ovr",
+            "degree": 3,
+            "gamma": "scale",
+            "kernel": "rbf",
+            "max_iter": -1,
+            "probability": "deprecated",
+            "random_state": 42,
+            "shrinking": true,
+            "tol": 0.001,
+            "verbose": false
+          },
+          "step": "classifier"
+        }
+      ],
+      "stage": "tuned",
+      "standard_scaler": true
+    }
+  ]
+}
