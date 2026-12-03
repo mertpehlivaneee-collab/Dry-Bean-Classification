@@ -1,0 +1,40 @@
+.venv/
+__pycache__/
+*.py[cod]
+.env
+.ipynb_checkpoints/
+.pytest_cache/
+
+# Reports, presentations, and source copies not needed to run the project.
+*.pdf
+*.ppt
+*.pptx
+*.doc
+*.docx
+Dry Bean/dry+bean+dataset/DryBeanDataset/Dry_Bean_Dataset.arff
+Dry Bean/dry+bean+dataset/DryBeanDataset/Dry_Bean_Dataset.txt
+
+# Generated results are ignored unless a notebook reads the file directly.
+results/*
+!results/split_assignments.csv
+!results/cleaning_class_counts.csv
+!results/modeling_baseline_fold_scores.csv
+!results/modeling_baseline_summary.csv
+!results/modeling_cv_fold_assignments.csv
+!results/modeling_grid_search_best.csv
+!results/modeling_scaling_comparison.png
+!results/modeling_scaling_fold_scores.csv
+!results/modeling_scaling_summary.csv
+!results/modeling_scaling_warnings.csv
+!results/modeling_selected_model.json
+!results/modeling_settings.csv
+!results/modeling_tuned_fold_scores.csv
+!results/modeling_tuned_summary.csv
+!results/test_evaluation_metadata.json
+!results/test_predictions.csv
+!results/models/
+results/models/*
+!results/models/selected_pipeline.joblib
+
+# Local comparison artifacts are reproducible from the fixed training data.
+results/final_comparison/

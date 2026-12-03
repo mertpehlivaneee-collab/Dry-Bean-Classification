@@ -1,0 +1,47 @@
+{
+  "best_params": {
+    "classifier__C": 10,
+    "classifier__class_weight": null,
+    "classifier__gamma": "scale"
+  },
+  "class_labels": [
+    "BARBUNYA",
+    "BOMBAY",
+    "CALI",
+    "DERMASON",
+    "HOROZ",
+    "SEKER",
+    "SIRA"
+  ],
+  "feature_columns": [
+    "Area",
+    "Perimeter",
+    "MajorAxisLength",
+    "MinorAxisLength",
+    "AspectRation",
+    "Eccentricity",
+    "ConvexArea",
+    "EquivDiameter",
+    "Extent",
+    "Solidity",
+    "roundness",
+    "Compactness",
+    "ShapeFactor1",
+    "ShapeFactor2",
+    "ShapeFactor3",
+    "ShapeFactor4"
+  ],
+  "fold_std_ddof": 0,
+  "model_path": "C:\\CourseWork\\ML\\results\\models\\selected_pipeline.joblib",
+  "note": "The selected pipeline was fitted on all training rows. Its separate final test evaluation is recorded in test_evaluation_metadata.json.",
+  "selected_cv_accuracy_mean": 0.9320654269681927,
+  "selected_cv_f1_macro_mean": 0.9431693785038574,
+  "selected_cv_f1_macro_std": 0.00453211789547546,
+  "selected_label": "rbf_svc_tuned",
+  "selected_model": "rbf_svc",
+  "test_evaluated": true,
+  "test_evaluation_metadata": "C:\\CourseWork\\ML\\results\\test_evaluation_metadata.json",
+  "test_evaluation_model_sha256": "9a1aec37ad3d569351f758dff451248405765de1f50197fa77b38274d5e6b4b6",
+  "timing_definition": "Sum of the five CV fit times plus the five CV score times.",
+  "training_rows": 10834
+}

@@ -1,0 +1,58 @@
+{
+  "class_order": [
+    "BARBUNYA",
+    "BOMBAY",
+    "CALI",
+    "DERMASON",
+    "HOROZ",
+    "SEKER",
+    "SIRA"
+  ],
+  "cleaning_metadata_sha256": "85d54628696dd2257e5938436224b6e34f7104cb68b8e3535325347cf7daa3a5",
+  "evaluation_time": "2026-12-03T09:26:15.599760+02:00",
+  "feature_columns": [
+    "Area",
+    "Perimeter",
+    "MajorAxisLength",
+    "MinorAxisLength",
+    "AspectRation",
+    "Eccentricity",
+    "ConvexArea",
+    "EquivDiameter",
+    "Extent",
+    "Solidity",
+    "roundness",
+    "Compactness",
+    "ShapeFactor1",
+    "ShapeFactor2",
+    "ShapeFactor3",
+    "ShapeFactor4"
+  ],
+  "model_retrained": false,
+  "model_sha256": "9a1aec37ad3d569351f758dff451248405765de1f50197fa77b38274d5e6b4b6",
+  "pipeline_fitted_during_evaluation": false,
+  "prediction_method": "pipeline.predict",
+  "previous_matching_results_found": true,
+  "probability_generated": false,
+  "processed_data_sha256": "f96c9aa23fae80ed46fd83270acc506e861631aa30e41b164b9bd23924cf1fc1",
+  "split_assignments_sha256": "ac337c257ff6b8ab8f79384eaca420769685a48e1ce3574144878439e275f0c1",
+  "test_evaluated": true,
+  "test_outputs": {
+    "classification_report": "results/test_classification_report.csv",
+    "confusion_matrix": "results/test_confusion_matrix.csv",
+    "confusion_pairs": "results/test_confusion_pairs.csv",
+    "cv_test_comparison": "results/cv_test_comparison.csv",
+    "metrics": "results/test_metrics.csv",
+    "normalized_confusion_matrix": "results/test_confusion_matrix_normalized.csv",
+    "predictions": "results/test_predictions.csv"
+  },
+  "test_rows": 2709,
+  "training_rows": 10834,
+  "versions": {
+    "joblib": "1.6.0",
+    "numpy": "2.5.5",
+    "pandas": "3.1.2",
+    "python": "3.14.9",
+    "scikit-learn": "1.9.1"
+  }
+}

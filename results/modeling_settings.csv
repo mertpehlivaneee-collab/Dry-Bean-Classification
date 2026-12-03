@@ -1,0 +1,22 @@
+setting,value
+processed_data,C:\CourseWork\ML\data\processed\dry_bean_clean.csv
+split_assignments,C:\CourseWork\ML\results\split_assignments.csv
+training_rows,10834
+feature_count,16
+class_labels,BARBUNYA; BOMBAY; CALI; DERMASON; HOROZ; SEKER; SIRA
+cv,StratifiedKFold
+n_splits,5
+shuffle,True
+random_state,42
+primary_metric,f1_macro
+zero_division,0
+inner_jobs,1
+test_evaluated,True
+fold_score_std_ddof,0
+timing_definition,sum of five CV fit times plus five CV score times
+scaling_experiment,Baseline LR and RBF-SVM with and without StandardScaler
+scaling_uses_tuned_parameters,False
+selected_pipeline_modified,False
+selected_pipeline_sha256,9a1aec37ad3d569351f758dff451248405765de1f50197fa77b38274d5e6b4b6
+test_evaluation_status,completed
+test_evaluation_metadata,C:\CourseWork\ML\results\test_evaluation_metadata.json

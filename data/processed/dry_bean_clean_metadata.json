@@ -1,0 +1,31 @@
+{
+  "class_counts_after": {
+    "BARBUNYA": 1322,
+    "BOMBAY": 522,
+    "CALI": 1630,
+    "DERMASON": 3546,
+    "HOROZ": 1860,
+    "SEKER": 2027,
+    "SIRA": 2636
+  },
+  "class_counts_before": {
+    "BARBUNYA": 1322,
+    "BOMBAY": 522,
+    "CALI": 1630,
+    "DERMASON": 3546,
+    "HOROZ": 1928,
+    "SEKER": 2027,
+    "SIRA": 2636
+  },
+  "clean_rows": 13543,
+  "conflicting_profiles": 0,
+  "duplicate_groups": 68,
+  "duplicate_rows": 136,
+  "processed_data": "C:\\CourseWork\\ML\\data\\processed\\dry_bean_clean.csv",
+  "processed_sha256": "f96c9aa23fae80ed46fd83270acc506e861631aa30e41b164b9bd23924cf1fc1",
+  "raw_rows": 13611,
+  "removed_rows": 68,
+  "sheet_name": "Dry_Beans_Dataset",
+  "source_sha256": "a9efa69741c6c5d95167c962a13da23a456f7e940402a5add12639790e01f714",
+  "source_workbook": "C:\\CourseWork\\ML\\Dry Bean\\dry+bean+dataset\\DryBeanDataset\\Dry_Bean_Dataset.xlsx"
+}

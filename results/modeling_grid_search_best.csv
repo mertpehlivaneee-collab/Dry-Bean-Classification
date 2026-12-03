@@ -1,0 +1,3 @@
+model,best_cv_f1_macro,best_params,candidate_count,mean_fit_time_seconds,mean_score_time_seconds
+rbf_svc,0.9431693785038575,"{""classifier__C"": 10, ""classifier__class_weight"": null, ""classifier__gamma"": ""scale""}",32,0.6509711265563964,0.5917668819427491
+logistic_regression,0.9375881677699379,"{""classifier__C"": 100, ""classifier__class_weight"": null}",10,0.7062055110931397,0.04128518104553223
